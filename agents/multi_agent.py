@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse, datetime as dt, json, os
 from pathlib import Path
 from typing import Any
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from jarvis_daily import TZ, fetch_rss, score_item, load_feedback, gemini_review
 
 AGENTS: list[dict[str, Any]] = [

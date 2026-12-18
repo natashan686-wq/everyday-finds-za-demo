@@ -27,12 +27,12 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run JARVIS daily agents
         env:
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${"{"}{ secrets.GEMINI_API_KEY }}
         run: python agents/jarvis_daily.py --feedback feedback/feedback.json --output-dir reports
       - name: Save daily report artifact
         uses: actions/upload-artifact@v4
         with:
-          name: jarvis-daily-\${{ github.run_number }}
+          name: jarvis-daily-${"{"}{ github.run_number }}
           path: reports/
           retention-days: 30
           if-no-files-found: error

@@ -1,0 +1,10 @@
+{
+  "name": "Everyday Finds ZA Revenue Mission",
+  "short_name": "EFZA Revenue",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1118",
+  "theme_color": "#101923",
+  "description": "Offline-first sales and collected cash tracker for Everyday Finds ZA."
+}

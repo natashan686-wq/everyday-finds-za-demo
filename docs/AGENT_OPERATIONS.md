@@ -1,32 +1,22 @@
-# JARVIS daily operating model
+# JARVIS free multi-workstream engine
 
-## Two specialist roles
-- **JARVIS** coordinates, keeps the business ledger honest and retains final review authority.
-- **Expert 1 — Online Intelligence & Opportunity Radar:** scans public search signals, records source links and flags cost/risk terms. Search-result titles are leads, not verified opportunities.
-- **Expert 2 — Business, Content & Revenue Execution:** prepares verification steps, offer outlines and draft content. It does not contact people, publish, buy, apply or commit.
+The scheduled Python runner executes five distinct workstreams: Business & Customer Opportunity Hunter; Free Promotions & Technology Try-outs; Trading Expert (research/paper trading only); Tender & RFQ Scout; and Market & Quality Review. JARVIS coordinates priorities and evidence.
 
-## Automation
-GitHub Actions is scheduled daily at 07:00 South African time and can also be started manually. It runs tests, scans public Google News RSS results and writes a Markdown/JSON report as a 30-day Actions artifact and job summary. This is a scheduled runner, not a continuously thinking 24/7 agent.
+Each workstream uses its own public Google News RSS query set, deduplicates links, applies transparent keyword triage and writes a separate section to a dated Markdown/JSON report.
 
-## Optional free-tier AI model
-Without a repository Actions secret named GEMINI_API_KEY, the system performs deterministic keyword triage only and labels the report accordingly. To enable model-assisted analysis, the repository owner must create a Gemini API key under a free-tier account (availability, quotas and terms are controlled by Google), then add it in GitHub:
-Repository → Settings → Secrets and variables → Actions → New repository secret → Name: GEMINI_API_KEY.
-Never put the key in source code, chat, commits, reports or feedback files. The workflow sends only public search-result metadata to the model. If no key is configured or the call fails, it falls back to rule-based triage.
+## Free operating model
+- The base discovery and triage run requires no paid API.
+- GitHub Actions is subject to free account limits and service availability; compute is not unlimited.
+- Optional Gemini model review requires a separately configured API key; provider quotas and terms can change.
+- The base engine is deterministic automation, not a generative LLM. Reports state this.
+- Search signals are unverified until original sources, eligibility, deadlines, full costs and capacity are checked.
+- Scheduled execution is not a 24/7 always-on agent.
 
-## Daily feedback
-Edit feedback/feedback.json to adjust focus, excluded terms, minimum score and operating notes. Commit the change to main; the next scheduled or manually triggered run applies it. Each report records which settings were used.
+## Safety
+- Customers: Gqeberha only.
+- No upfront spend, paid trials, loans disguised as grants, or refundable-deposit traps.
+- Trading research is separate from business cash; no live trades or account funding.
+- No outreach, publishing, purchases, applications or commitments without explicit approval.
+- Actual collected cash is reported only with evidence; search results never count as revenue.
 
-## Safety and revenue accounting
-- Gqeberha customers only.
-- No upfront spend; flag fees, loans, deposits, subscriptions and hidden costs.
-- A search result is not verified until its original source is checked for eligibility, dates, total costs and contact details.
-- Draft only. Human approval is required before customer/supplier contact, publishing, purchases, applications or commitments.
-- Record actual collected cash separately from leads, quotes, orders and forecast revenue.
-- Target: R30,000 collected cash by 26 December 2026.
-- Do not commit customer personal data to this public repository.
-
-## Current limitations
-- Google News RSS is a discovery feed, not exhaustive web research.
-- No supplier portals, email, social platforms or customer databases are connected.
-- The runner does not make sales, send messages or guarantee revenue.
-- GitHub Actions schedules can be delayed and are subject to GitHub availability and account limits.
+Reports are saved as dated Markdown/JSON files and attached to the workflow run. The runner does not connect to email, supplier inventory, banking, CRM or social accounts.
